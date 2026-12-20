@@ -1,0 +1,9 @@
+# Extraction engine (Phase 2). Versions match the Phase 1 spike venv.
+docling==2.159.1
+docling-core==2.110.0
+docling-ibm-models==4.0.6
+pypdfium2==5.15.2
+torch==2.16.0
+transformers==5.27.1
+# macOS only: Apple Vision OCR for pages with no text layer
+ocrmac==1.0.1; sys_platform == "darwin"

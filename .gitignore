@@ -1,0 +1,39 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# macOS
+.DS_Store
+
+# Real bank statements for the evaluation set (never commit)
+eval/private/
+
+# Downloaded sample bank statements (third-party, licenses unverified)
+samples/bank_statements/
+
+# Engine build (scripts/build-engine.sh)
+.venv-engine/
+build/
+src-tauri/resources/engine/
+src-tauri/resources/models/
+
+# Release prep (Phase 6): local-only material that is not part of the public repo
+spike/
+samples/
+.handoff/
+*.tgz
+*.dmg
+
+# Old build spec, superseded (kept out of the repo)
+tablestitcher_antigravity_handoff.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/

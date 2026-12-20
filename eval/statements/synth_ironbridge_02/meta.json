@@ -1,0 +1,19 @@
+{
+  "id": "synth_ironbridge_02",
+  "source": "synthetic",
+  "layout": "ironbridge",
+  "bank": "Ironbridge Bank",
+  "pages": 3,
+  "number_format": "us",
+  "columns": {
+    "date": "Transaction Date",
+    "vdate": "Value Date",
+    "ref": "Cheque / Ref No.",
+    "desc": "Transaction Description",
+    "debit": "Withdrawal Amount",
+    "credit": "Deposit Amount",
+    "balance": "Available Balance"
+  },
+  "opening_balance": 3746.37,
+  "closing_balance": 7216.78
+}

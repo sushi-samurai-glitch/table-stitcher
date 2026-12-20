@@ -1,0 +1,18 @@
+{
+  "id": "synth_bluegate_01",
+  "source": "synthetic",
+  "layout": "bluegate",
+  "bank": "Bluegate Bank",
+  "pages": 1,
+  "number_format": "us",
+  "columns": {
+    "date": "Date",
+    "desc": "Narrative",
+    "ref": "Reference",
+    "debit": "Withdrawal",
+    "credit": "Deposit",
+    "balance": "Balance"
+  },
+  "opening_balance": 8418.69,
+  "closing_balance": 8082.21
+}

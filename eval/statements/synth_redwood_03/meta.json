@@ -1,0 +1,17 @@
+{
+  "id": "synth_redwood_03",
+  "source": "synthetic",
+  "layout": "redwood",
+  "bank": "Redwood Direct",
+  "pages": 3,
+  "number_format": "us",
+  "columns": {
+    "date": "Post Date",
+    "vdate": "Trans Date",
+    "desc": "Description",
+    "amount": "Amount",
+    "balance": "Balance"
+  },
+  "opening_balance": 2709.5,
+  "closing_balance": 13988.11
+}

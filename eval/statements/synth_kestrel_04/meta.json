@@ -1,0 +1,17 @@
+{
+  "id": "synth_kestrel_04",
+  "source": "synthetic",
+  "layout": "kestrel",
+  "bank": "Kestrel Bank",
+  "pages": 1,
+  "number_format": "eu",
+  "columns": {
+    "date": "Booking date",
+    "vdate": "Value date",
+    "desc": "Description",
+    "amount": "Amount EUR",
+    "balance": "Balance EUR"
+  },
+  "opening_balance": -302.75,
+  "closing_balance": 9325.51
+}

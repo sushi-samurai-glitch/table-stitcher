@@ -1,0 +1,17 @@
+{
+  "id": "synth_lakeside_03",
+  "source": "synthetic",
+  "layout": "lakeside",
+  "bank": "Lakeside Savings",
+  "pages": 2,
+  "number_format": "us",
+  "columns": {
+    "date": "Date",
+    "desc": "Particulars",
+    "debit": "Debit",
+    "credit": "Credit",
+    "balance": "Balance"
+  },
+  "opening_balance": 7713.78,
+  "closing_balance": 11750.35
+}

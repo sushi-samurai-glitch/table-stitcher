@@ -1,0 +1,8 @@
+# Weekly pull requests for out-of-date GitHub Actions. Python packages are pinned on purpose (the extraction
+# engine's scores are checked against these exact versions), so they're updated by hand after a full eval run.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

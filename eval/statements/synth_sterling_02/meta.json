@@ -1,0 +1,17 @@
+{
+  "id": "synth_sterling_02",
+  "source": "synthetic",
+  "layout": "sterling",
+  "bank": "Sterling & Vale",
+  "pages": 2,
+  "number_format": "us",
+  "columns": {
+    "date": "Date",
+    "desc": "Payment type and details",
+    "debit": "Paid out",
+    "credit": "Paid in",
+    "balance": "Balance"
+  },
+  "opening_balance": 8755.87,
+  "closing_balance": 9306.18
+}

@@ -1,0 +1,17 @@
+{
+  "id": "synth_meridian_02",
+  "source": "synthetic",
+  "layout": "meridian",
+  "bank": "Meridian Trust",
+  "pages": 3,
+  "number_format": "us",
+  "columns": {
+    "date": "Date",
+    "desc": "Description",
+    "debit": "Debits",
+    "credit": "Credits",
+    "balance": "Daily Balance"
+  },
+  "opening_balance": 5658.67,
+  "closing_balance": 5969.89
+}

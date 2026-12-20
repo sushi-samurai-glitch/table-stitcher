@@ -1,0 +1,17 @@
+{
+  "id": "synth_harbor_03",
+  "source": "synthetic",
+  "layout": "harbor",
+  "bank": "Harbor Federal Bank",
+  "pages": 4,
+  "number_format": "us",
+  "columns": {
+    "date": "Date",
+    "desc": "Description",
+    "debit": "Withdrawals",
+    "credit": "Deposits",
+    "balance": "Balance"
+  },
+  "opening_balance": 1067.98,
+  "closing_balance": 993.84
+}

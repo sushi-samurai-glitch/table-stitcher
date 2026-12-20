@@ -1,0 +1,16 @@
+{
+  "id": "synth_northwind_04",
+  "source": "synthetic",
+  "layout": "northwind",
+  "bank": "Northwind Credit Union",
+  "pages": 1,
+  "number_format": "us",
+  "columns": {
+    "date": "Date",
+    "desc": "Transaction Description",
+    "amount": "Amount",
+    "balance": "Balance"
+  },
+  "opening_balance": 867.75,
+  "closing_balance": -5896.55
+}

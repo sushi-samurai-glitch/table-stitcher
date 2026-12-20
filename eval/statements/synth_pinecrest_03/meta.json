@@ -1,0 +1,16 @@
+{
+  "id": "synth_pinecrest_03",
+  "source": "synthetic",
+  "layout": "pinecrest",
+  "bank": "Pinecrest Bank",
+  "pages": 3,
+  "number_format": "us",
+  "columns": {
+    "date": "DATE",
+    "desc": "DETAILS",
+    "amount": "AMOUNT",
+    "balance": "BALANCE"
+  },
+  "opening_balance": -39.96,
+  "closing_balance": 4431.92
+}

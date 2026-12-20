@@ -1,0 +1,29 @@
+name: Something isn't working
+description: Tell us what went wrong so it can be fixed.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please don't attach a real bank statement, even with parts blacked out. Describe the layout instead,
+        or add a made-up copy of it as a test case (see CONTRIBUTING.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: The statement's layout
+      description: Column titles in order, how amounts are printed (1,234.56 or 1.234,56; minus signs, brackets or
+        DR/CR), how many pages, and anything unusual such as watermarks or wrapped descriptions.
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: App version (TableStitcher > About TableStitcher) and macOS version.
+      placeholder: Table Stitcher 0.1.0, macOS 15.2
+    validations:
+      required: true
