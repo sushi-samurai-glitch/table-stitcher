@@ -32,8 +32,14 @@ cp "${ROOT}/RELEASE_README.txt" "${STAGE}/Read Me First.txt"
 mkdir -p "${OUT_DIR}"
 rm -f "${DMG}"
 # ULMO = LZMA compression (macOS 10.15+): the smallest download for PyTorch.
-hdiutil create -quiet -volname "TableStitcher" -srcfolder "${STAGE}" -ov -format ULMO "${DMG}"
+# hdiutil on GitHub's macOS runners sometimes fails with "Resource busy"; retry, and keep its errors visible.
+for attempt in 1 2 3 4 5; do
+  if hdiutil create -volname "TableStitcher" -srcfolder "${STAGE}" -ov -format ULMO "${DMG}"; then break; fi
+  [ "${attempt}" -eq 5 ] && { echo "hdiutil create failed ${attempt} times" >&2; exit 1; }
+  echo "hdiutil create failed (attempt ${attempt}), retrying in 15 s" >&2
+  rm -f "${DMG}"; sleep 15
+done
 hdiutil verify -quiet "${DMG}"
 
-shasum -a 256 "${DMG}" | tee "${DMG}.sha256"
+(cd "${OUT_DIR}" && shasum -a 256 "$(basename "${DMG}")") | tee "${DMG}.sha256"
 echo "DMG: ${DMG} ($(du -h "${DMG}" | cut -f1))"
