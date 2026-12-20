@@ -65,7 +65,7 @@ jobs:
           --require "cell_accuracy>=0.99"
 
   app:
-    runs-on: macos-14   # Apple Silicon
+    runs-on: macos-15   # Apple Silicon
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
