@@ -1,15 +1,14 @@
+Table Stitcher 0.2.0 reads several statements at once. Everything still runs offline on your Mac.
 
-The first public release. Table Stitcher turns digital bank statement PDFs into one clean transaction table, fully offline on your Mac.
+**New: several statements at once**
 
-**What it does**
+- Drop in a whole year of monthly statements, or pick them all in Open. They are read one after another, and the first one opens for review while the rest are still loading.
+- A sidebar lists the statements in order, with each one's dates and whether it has rows to review. When you finish one, "Next to review" takes you to the next.
+- The app checks that each statement opens at the balance the previous one closed with. A missing month, overlapping dates or the same statement added twice is flagged, with the amount it is off by.
+- Export one file per statement into a folder (existing files are never overwritten), or one combined CSV or Excel file with a column naming the statement. The Excel file also has a sheet for each statement and a sheet with the checks.
+- Opening a single statement works exactly as before.
 
-- Finds the transaction table on every page with a local table model (Docling), and fills the cells with the PDF's own text, so numbers are exactly as printed.
-- Merges the pages into one table, drops repeated headers and page-break lines, and joins wrapped descriptions.
-- Checks every row against the statement's running balance and the printed opening and closing balances. When everything adds up, you go straight to export. When a row doesn't, you see only that row next to a crop of the page, with one-click fixes.
-- Exports CSV, TSV and Excel, or copies straight into Excel or Google Sheets.
-- Reads scanned pages with Apple Vision OCR, on your Mac.
-
-**Private by design:** no cloud, no AI service, no account, no telemetry and no downloads after install.
+**Also:** clearer text sizes and dates in the new screens.
 
 **Install**
 
@@ -17,6 +16,6 @@ Download `TableStitcher_…_aarch64.dmg` below, open it and drag TableStitcher i
 
 Requires a Mac with Apple Silicon (M1 or later) and macOS 13 or later.
 
-**Accuracy:** on the test set of 49 statements from 24 layouts, 99.6% of rows and 99.8% of cells come out exactly right, every statement reconciles, and no row marked OK is wrong.
+**Accuracy:** unchanged from 0.1.0. On the test set of 49 statements from 24 layouts, 99.6% of rows and 99.8% of cells come out exactly right, every statement reconciles, and no row marked OK is wrong.
 
 Found a layout it gets wrong? See CONTRIBUTING.md for how to add it as a test case without sharing real data.

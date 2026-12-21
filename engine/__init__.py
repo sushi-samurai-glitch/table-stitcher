@@ -1,7 +1,7 @@
 """Table Stitcher extraction engine: bank statement PDF in, transaction table out."""
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 def extract_tables(pdf_path):
