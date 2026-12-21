@@ -19,17 +19,27 @@ page, with one-click fixes.
   with US (`1,234.56`) or European (`1.234,56`) numbers.
 - **Exports** CSV, TSV and Excel (XLSX), or copy straight to the clipboard.
 
+![A statement opened in Table Stitcher: all 51 rows check out](docs/screenshot-table.png)
+
 ## Install
 
 1. Download `TableStitcher_<version>_aarch64.dmg` from the
    [latest release](https://github.com/sushi-samurai-glitch/table-stitcher/releases/latest).
 2. Open it and drag **TableStitcher** into **Applications**.
-3. The app is signed ad hoc, not with a paid Apple Developer ID, so macOS asks
-   you to confirm it once: open it, then go to **System Settings > Privacy &
-   Security** and click **Open Anyway**. If macOS says the app is "damaged",
-   run `xattr -cr /Applications/TableStitcher.app` in Terminal. The full steps
-   are in [RELEASE_README.txt](RELEASE_README.txt), which is also inside the
-   `.dmg`.
+3. The app is free and isn't signed with a paid Apple Developer ID, so macOS
+   blocks it the first time:
+
+   ![Opening the app the first time: click Done, open System Settings → Privacy & Security, click Open Anyway, then confirm](docs/first-launch.gif)
+
+   1. When macOS says it can't check the app, click **Done**.
+   2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+   3. Click **Open Anyway** next to TableStitcher.
+   4. Confirm with your password or Touch ID. After that it opens normally.
+
+   If macOS instead says the app "is damaged and can't be opened" and shows no
+   Open Anyway button, run `xattr -cr /Applications/TableStitcher.app` in
+   Terminal, then open the app again. The same steps are in
+   [RELEASE_README.txt](RELEASE_README.txt), which is also inside the `.dmg`.
 
 Needs a Mac with Apple Silicon and macOS 13 or later.
 
