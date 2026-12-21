@@ -60,6 +60,13 @@ impl EngineCommand {
         self.exec(&[std::ffi::OsStr::new("--recheck")], Some(&input))
     }
 
+    /// Check that several read statements follow on from each other (`engine --sequence`,
+    /// statements on stdin; see `engine.sequence`). Loads no model.
+    pub fn sequence(&self, payload: &serde_json::Value) -> Result<serde_json::Value, String> {
+        let input = serde_json::to_vec(payload).map_err(|e| e.to_string())?;
+        self.exec(&[std::ffi::OsStr::new("--sequence")], Some(&input))
+    }
+
     fn exec(&self, args: &[&std::ffi::OsStr], stdin: Option<&[u8]>) -> Result<serde_json::Value, String> {
         use std::io::Write;
         use std::process::Stdio;

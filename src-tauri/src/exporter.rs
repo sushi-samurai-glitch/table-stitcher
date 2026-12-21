@@ -272,6 +272,31 @@ pub fn write_xlsx_workbook(
     fmt: NumberFormat,
     has_header: bool,
 ) -> Result<(), String> {
+    let many = tables.len() > 1;
+    let sheets: Vec<Sheet> = tables
+        .iter()
+        .enumerate()
+        .map(|(idx, table)| Sheet {
+            name: many.then(|| format!("Table {}", idx + 1)),
+            table: table.clone(),
+            fmt,
+            has_header,
+        })
+        .collect();
+    write_xlsx_sheets(&sheets, dest_path)
+}
+
+/// One worksheet: its table, how its numbers are printed, and whether row 0 is a header.
+pub struct Sheet {
+    /// `None` keeps Excel's default name (Sheet1).
+    pub name: Option<String>,
+    pub table: Vec<Vec<String>>,
+    pub fmt: NumberFormat,
+    pub has_header: bool,
+}
+
+/// Writes a workbook with one worksheet per `Sheet`, each read with its own number format.
+pub fn write_xlsx_sheets(sheets: &[Sheet], dest_path: &Path) -> Result<(), String> {
     let mut workbook = Workbook::new();
 
     let header_format = Format::new().set_bold();
@@ -282,11 +307,12 @@ pub fn write_xlsx_workbook(
     let inr_format = Format::new().set_num_format("₹#,##0.00");
     let pct_format = Format::new().set_num_format("0.00%");
 
-    for (idx, table) in tables.iter().enumerate() {
+    for sheet in sheets {
+        let (table, fmt, has_header) = (&sheet.table, sheet.fmt, sheet.has_header);
         let worksheet = workbook.add_worksheet();
-        if tables.len() > 1 {
+        if let Some(name) = &sheet.name {
             worksheet
-                .set_name(format!("Table {}", idx + 1))
+                .set_name(name)
                 .map_err(|e| format!("XLSX sheet name error: {}", e))?;
         }
 

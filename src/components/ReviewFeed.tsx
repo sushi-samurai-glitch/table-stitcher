@@ -10,9 +10,12 @@ interface ReviewFeedProps {
   onApply: (next: TableState) => void;
   onUndo: () => void;
   onShowTable: () => void;
+  /** With several statements open: the next one that still has rows to review. */
+  nextName?: string;
+  onNext?: () => void;
 }
 
-export function ReviewFeed({ state, verification, busy, canUndo, onApply, onUndo, onShowTable }: ReviewFeedProps) {
+export function ReviewFeed({ state, verification, busy, canUndo, onApply, onUndo, onShowTable, nextName, onNext }: ReviewFeedProps) {
   const flagged = reviewIndexes(state);
   const header = state.headerRows > 0 ? state.table[0] : null;
   const mismatch = verification?.closing_mismatch;
@@ -36,9 +39,14 @@ export function ReviewFeed({ state, verification, busy, canUndo, onApply, onUndo
               Undo last fix
             </button>
           )}
-          <button type="button" onClick={onShowTable} className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-blue-700">
+          <button type="button" onClick={onShowTable} className={onNext ? "rounded-lg border border-neutral-200 px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800" : "rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-blue-700"}>
             View table
           </button>
+          {onNext && (
+            <button type="button" onClick={onNext} className="max-w-xs truncate rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-blue-700">
+              Next to review: {nextName}
+            </button>
+          )}
         </div>
       </div>
       </>

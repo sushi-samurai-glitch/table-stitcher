@@ -62,3 +62,35 @@ export interface DocumentSession {
   stitched_tables: string[][][];
   engine?: EngineResult;
 }
+
+/** How one statement leads into the next (engine/sequence.py). */
+export type SeamStatus = "continues" | "gap" | "overlap" | "duplicate" | "unchecked";
+
+export interface Seam {
+  /** Statement numbers, in the order the files were opened. */
+  from: number;
+  to: number;
+  status: SeamStatus;
+  message: string;
+  /** For a gap: next opening minus this closing. */
+  difference: string | null;
+}
+
+export interface StatementSummary {
+  name: string;
+  opening: string | null;
+  closing: string | null;
+  first_date: string | null;
+  last_date: string | null;
+}
+
+export interface SequenceResult {
+  /** Statement numbers in statement order. */
+  order: number[];
+  ordered_by: "date" | "balance" | "input";
+  reordered: boolean;
+  /** One per statement number; null for a statement that couldn't be read. */
+  statements: (StatementSummary | null)[];
+  seams: Seam[];
+  ok: boolean;
+}

@@ -4,12 +4,14 @@ import { open } from "@tauri-apps/plugin-dialog";
 
 interface DropZoneProps {
   isLoading: boolean;
+  /** While several PDFs are read: which one. */
+  progress?: string | null;
   error: string | null;
-  onOpenPdf: (path: string) => void;
+  onOpenPdfs: (paths: string[]) => void;
   onShowAbout: () => void;
 }
 
-export function DropZone({ isLoading, error, onOpenPdf, onShowAbout }: DropZoneProps) {
+export function DropZone({ isLoading, progress, error, onOpenPdfs, onShowAbout }: DropZoneProps) {
   const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
@@ -23,11 +25,9 @@ export function DropZone({ isLoading, error, onOpenPdf, onShowAbout }: DropZoneP
           setIsDragging(false);
         } else if (event.payload.type === "drop") {
           setIsDragging(false);
-          const pdfPath = event.payload.paths.find((p) =>
-            p.toLowerCase().endsWith(".pdf"),
-          );
-          if (pdfPath) {
-            onOpenPdf(pdfPath);
+          const pdfs = event.payload.paths.filter((p) => p.toLowerCase().endsWith(".pdf"));
+          if (pdfs.length > 0) {
+            onOpenPdfs(pdfs);
           }
         }
       })
@@ -41,16 +41,17 @@ export function DropZone({ isLoading, error, onOpenPdf, onShowAbout }: DropZoneP
     return () => {
       if (unlisten) unlisten();
     };
-  }, [onOpenPdf]);
+  }, [onOpenPdfs]);
 
   const handleBrowse = async () => {
     const selected = await open({
-      multiple: false,
-      title: "Select a PDF with multi-page tables",
+      multiple: true,
+      title: "Select one or more bank statement PDFs",
       filters: [{ name: "PDF Documents", extensions: ["pdf"] }],
     });
-    if (typeof selected === "string" && selected.length > 0) {
-      onOpenPdf(selected);
+    const paths = Array.isArray(selected) ? selected : typeof selected === "string" ? [selected] : [];
+    if (paths.length > 0) {
+      onOpenPdfs(paths);
     }
   };
 
@@ -77,7 +78,7 @@ export function DropZone({ isLoading, error, onOpenPdf, onShowAbout }: DropZoneP
             TableStitcher
           </h1>
           <p className="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400">
-            Drop a bank statement PDF. Rows are checked against the statement's balances, and you only review the ones that don't add up.
+            Drop one bank statement PDF or several. Rows are checked against the statement's balances, and you only review the ones that don't add up.
           </p>
         </div>
 
@@ -92,7 +93,7 @@ export function DropZone({ isLoading, error, onOpenPdf, onShowAbout }: DropZoneP
             <div className="flex flex-col items-center gap-3">
               <div className="h-7 w-7 animate-spin rounded-full border-2 border-neutral-300 border-t-blue-600 dark:border-neutral-700 dark:border-t-blue-400" />
               <p className="text-sm font-medium text-neutral-700 dark:text-neutral-200">
-                Reading pages &amp; checking balances…
+                {progress ?? "Reading pages & checking balances…"}
               </p>
               <p className="text-xs text-neutral-400 dark:text-neutral-500">
                 Scanned pages automatically run offline Apple Vision OCR
@@ -116,17 +117,17 @@ export function DropZone({ isLoading, error, onOpenPdf, onShowAbout }: DropZoneP
                 </svg>
               </div>
               <p className="text-base font-medium text-neutral-800 dark:text-neutral-100">
-                Drag and drop a PDF here
+                Drag and drop PDFs here
               </p>
               <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-                Works with both digital PDFs and scanned pages
+                Works with both digital PDFs and scanned pages, one statement or a year of them
               </p>
               <button
                 type="button"
                 onClick={handleBrowse}
                 className="mt-5 inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-blue-700 active:bg-blue-800"
               >
-                Open PDF
+                Open PDFs
               </button>
             </>
           )}

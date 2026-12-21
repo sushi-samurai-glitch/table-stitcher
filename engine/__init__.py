@@ -23,6 +23,35 @@ def extract_tables(pdf_path):
     return result
 
 
+def extract_batch(pdf_paths):
+    """Read several statements, then check that they follow on from each other.
+
+    Returns {"statements": [result or {"error": ...}, ...], "sequence": ...}
+    (see engine.sequence); statements that could not be read are left out of
+    the sequence check.
+    """
+    from .sequence import check_sequence
+
+    results = []
+    for p in pdf_paths:
+        try:
+            results.append(extract_tables(p))
+        except Exception as e:  # one bad file must not stop the others
+            results.append({"error": f"{type(e).__name__}: {e}"})
+    read = [i for i, r in enumerate(results) if "error" not in r]
+    seq = check_sequence([{"name": Path(pdf_paths[i]).name, "result": results[i]} for i in read])
+    # Report positions in the list given, not in the list of readable ones.
+    seq["order"] = [read[i] for i in seq["order"]]
+    for seam in seq["seams"]:
+        seam["from"], seam["to"] = read[seam["from"]], read[seam["to"]]
+    summaries = [None] * len(results)
+    for k, i in enumerate(read):
+        summaries[i] = seq["statements"][k]
+    seq["statements"] = summaries
+    seq["reordered"] = seq["order"] != sorted(seq["order"])
+    return {"statements": results, "sequence": seq}
+
+
 def recheck(payload):
     """Re-run the balance checks on a table the user fixed in the app.
 

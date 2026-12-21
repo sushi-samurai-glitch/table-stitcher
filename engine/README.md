@@ -156,3 +156,34 @@ run's block>}`. The engine re-runs only `verify.py`, reusing the first run's
 column roles, number format and printed balances, so a fix can't make it read
 the columns differently. It loads no model. Keys the app adds to rows (such as
 `confirmed`, for "It's right as printed") are kept. New `review` rows get crops.
+
+## Several statements at once
+
+```sh
+.venv/bin/python -m engine --batch jan.pdf feb.pdf mar.pdf   # models load once
+.venv/bin/python -m engine --sequence < statements.json      # no model
+```
+
+`--batch` reads each PDF as usual and prints `{"statements": [result, ...],
+"sequence": ...}`; a PDF that can't be read gets `{"error": ...}` in its place
+and is left out of the sequence check. The app reads a batch one PDF per
+engine run, so the first statement can be reviewed while the rest are read,
+then sends the results to `--sequence` (`[{"name": file name, "result": engine
+result}, ...]`). `sequence.py` puts the statements in order and checks each
+step between two of them:
+
+- **Order:** by the dates in the date column when every statement has dates
+  with a year (`03/04/2025` is read day first or month first, whichever fits
+  every date of the statement; a part that changes from row to row is the day).
+  Otherwise by the balances: a statement whose opening balance is another one's
+  closing balance comes right after it. Then the order given.
+- **Each step:** `continues` when the next statement opens at this one's
+  closing balance (the printed closing balance when the table falls short of
+  it, else the table's last balance), `gap` when it doesn't (a statement may be
+  missing, or they are from different accounts), `overlap` when the next one
+  starts before this one ends, `duplicate` when every row is the same, and
+  `unchecked` when a balance is missing. Amounts are Decimal: a step matches to
+  the cent or not at all.
+
+It only reads results: a statement's own table and row checks don't change, so
+the eval set scores the same.

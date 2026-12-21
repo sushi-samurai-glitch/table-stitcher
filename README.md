@@ -18,6 +18,13 @@ page, with one-click fixes.
 - **No templates.** It works on layouts it has never seen, in any language,
   with US (`1,234.56`) or European (`1.234,56`) numbers.
 - **Exports** CSV, TSV and Excel (XLSX), or copy straight to the clipboard.
+- **Several statements at once.** Drop a year of monthly statements in one go.
+  They are read one after another, you review flagged rows statement by
+  statement, and the app checks that each statement opens at the balance the
+  one before it closed with, so a missing or duplicated month stands out.
+  Export one file per statement, or one combined spreadsheet with a column
+  naming the statement (the Excel version also has a sheet per statement and
+  a sheet with the checks).
 
 ![A statement opened in Table Stitcher: all 51 rows check out](docs/screenshot-table.png)
 
